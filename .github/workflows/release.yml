@@ -64,3 +64,4 @@ jobs:
         with:
           tag_name: ${{ steps.release_tag.outputs.tag }}
           files: ${{ steps.assets.outputs.files }}
+          generate_release_notes: true
