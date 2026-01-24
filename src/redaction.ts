@@ -1,6 +1,7 @@
 import { RedactionOptions } from "./types";
 
-const PRIVATE_KEY_BLOCK = /-----BEGIN [^-]+ PRIVATE KEY-----[\s\S]+?-----END [^-]+ PRIVATE KEY-----/g;
+const PRIVATE_KEY_BLOCK =
+  /-----BEGIN (?:[^-]+ )?PRIVATE KEY-----[\s\S]+?-----END (?:[^-]+ )?PRIVATE KEY-----/g;
 const AWS_ACCESS_KEY = /\b(AKIA|ASIA)[0-9A-Z]{16}\b/g;
 const LONG_TOKEN = /\b[A-Za-z0-9+/_=-]{40,}\b/g;
 const URL_WITH_CREDENTIALS = /https?:\/\/[^/\s]+:[^@\s]+@[^\s]+/g;
