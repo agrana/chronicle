@@ -28,9 +28,11 @@ An Obsidian plugin that appends (or updates) entries in a vault-root `CHANGELOG.
 - **Provider**: OpenAI-compatible or Ollama, with configurable base URL and model.
 - **Observability**: Log level and dry-run mode.
 
-## Privacy note
+## Privacy & AI
 
-The plugin supports redaction of common secrets before sending diffs to any LLM provider. You can also use a local provider via Ollama for fully local processing.
+- The plugin can redact common secrets (API keys, tokens, credentialed URLs) before sending diffs to any LLM provider.
+- You can point the provider to a local Ollama instance for on-device inference.
+- Use dry-run mode and logging controls to review what would be sent before enabling automatic summaries.
 
 ## Example entry
 
