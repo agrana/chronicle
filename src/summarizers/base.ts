@@ -85,7 +85,7 @@ export function buildFallbackSummary(diffPack: DiffPack): SummaryResult {
 
 export function buildSystemPrompt(): string {
   return (
-    "You are a changelog assistant for Obsidian notes. " +
+    "You are a chronicle assistant for Obsidian notes. " +
     "Given headings and a unified diff, produce a concise, specific summary of what changed " +
     "in less than 201 characters. Return ONLY valid JSON matching the schema. No markdown. " +
     "No extra keys."

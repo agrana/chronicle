@@ -1,6 +1,6 @@
-# Obsidian Change Log
+# Chronicle
 
-An Obsidian plugin that appends (or updates) entries in a vault-root `CHANGELOG.md` when notes change. Each entry includes an LLM-generated summary based on the diff so you can answer:
+An Obsidian plugin that appends (or updates) entries in a vault-root `CHRONICLE.md` when notes change. Each entry includes an LLM-generated summary based on the diff so you can answer:
 
 - “I remember writing about _X_… but in which note did I do it?”
 - “What was I working on on a date?”
@@ -10,18 +10,18 @@ An Obsidian plugin that appends (or updates) entries in a vault-root `CHANGELOG.
 
 - Watches Markdown note edits and debounces events to avoid per-keystroke noise.
 - Builds a redacted diff pack (headings + unified diff) and sends it to an LLM.
-- Writes a changelog entry grouped by date and tagged with hidden markers so entries can be updated within an active edit window.
+- Writes a chronicle entry grouped by date and tagged with hidden markers so entries can be updated within an active edit window.
 
 ## Install (dev build)
 
-1. Clone this repository into your vault’s `.obsidian/plugins/obsidian-change-log` folder.
+1. Clone this repository into your vault’s `.obsidian/plugins/chronicle` folder.
 2. Run `npm install` and `npm run build`.
-3. Enable **Obsidian Change Log** in Obsidian’s community plugins list.
+3. Enable **Chronicle** in Obsidian’s community plugins list.
 
 ## Settings overview
 
-- **Enabled**: Turn auto-changelog on/off.
-- **Changelog path**: Path to the changelog file (default `CHANGELOG.md`).
+- **Enabled**: Turn auto-chronicle on/off.
+- **Chronicle path**: Path to the chronicle file (default `CHRONICLE.md`).
 - **Debounce / Min interval / Active edit window**: Control update cadence.
 - **Diff options**: Context lines, max chars, strip frontmatter/code blocks.
 - **Redaction**: Enable redaction and custom regex patterns.

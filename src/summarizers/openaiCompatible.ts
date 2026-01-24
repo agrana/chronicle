@@ -36,7 +36,7 @@ export class OpenAiCompatibleSummarizer {
       });
 
       if (response.status >= 400) {
-        console.warn("[obsidian-change-log] OpenAI compatible summarizer failed", {
+        console.warn("[chronicle] OpenAI compatible summarizer failed", {
           status: response.status,
           url,
           model: this.options.model,
@@ -53,7 +53,7 @@ export class OpenAiCompatibleSummarizer {
       return parsed ?? buildFallbackSummary(diffPack);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      console.warn("[obsidian-change-log] OpenAI compatible summarizer failed", {
+      console.warn("[chronicle] OpenAI compatible summarizer failed", {
         message,
         url,
         model: this.options.model,

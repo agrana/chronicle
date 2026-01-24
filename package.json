@@ -1,7 +1,7 @@
 {
-  "name": "obsidian-change-log",
+  "name": "chronicle",
   "version": "v0.0.5-alpha",
-  "description": "Obsidian plugin that writes an AI-assisted changelog for note edits",
+  "description": "Obsidian plugin that writes an AI-assisted chronicle for note edits",
   "main": "main.js",
   "scripts": {
     "build": "esbuild src/main.ts --bundle --format=cjs --platform=node --target=es2020 --external:obsidian --outfile=main.js",

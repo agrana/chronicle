@@ -1,5 +1,5 @@
 import { Notice, Plugin, TFile, requestUrl } from "obsidian";
-import { ChangeLogSettingTab, DEFAULT_SETTINGS } from "./settings";
+import { ChronicleSettingTab, DEFAULT_SETTINGS } from "./settings";
 import { PluginSettings } from "./types";
 import { SnapshotStore } from "./snapshotStore";
 import { VaultWatcher } from "./vaultWatcher";
@@ -8,13 +8,13 @@ import { OpenAiCompatibleSummarizer } from "./summarizers/openaiCompatible";
 import { OllamaSummarizer } from "./summarizers/ollama";
 import { createLogger } from "./utils";
 
-export default class ChangeLogPlugin extends Plugin {
+export default class ChroniclePlugin extends Plugin {
   private settings: PluginSettings = DEFAULT_SETTINGS;
   private snapshotStore = new SnapshotStore();
   private watcher?: VaultWatcher;
   private writer?: ChangelogWriter;
   private logger = createLogger("info");
-  private settingsTab?: ChangeLogSettingTab;
+  private settingsTab?: ChronicleSettingTab;
 
   async onload() {
     await this.loadSettings();
@@ -47,7 +47,7 @@ export default class ChangeLogPlugin extends Plugin {
 
     this.addCommands();
 
-    this.settingsTab = new ChangeLogSettingTab(this.app, this, this.settings, async (settings) => {
+    this.settingsTab = new ChronicleSettingTab(this.app, this, this.settings, async (settings) => {
       await this.saveSettings(settings);
     });
     this.addSettingTab(this.settingsTab);
@@ -59,25 +59,25 @@ export default class ChangeLogPlugin extends Plugin {
 
   private addCommands() {
     this.addCommand({
-      id: "open-changelog",
-      name: "Open changelog",
+      id: "open-chronicle",
+      name: "Open chronicle",
       callback: async () => {
         const file = this.app.vault.getAbstractFileByPath(this.settings.changelogPath);
         if (file instanceof TFile) {
           await this.app.workspace.getLeaf(true).openFile(file);
         } else {
-          new Notice("Changelog file not found.");
+          new Notice("Chronicle file not found.");
         }
       },
     });
 
     this.addCommand({
-      id: "toggle-auto-changelog",
-      name: "Toggle auto-changelog",
+      id: "toggle-auto-chronicle",
+      name: "Toggle auto-chronicle",
       callback: async () => {
         this.settings.enabled = !this.settings.enabled;
         await this.saveSettings(this.settings);
-        new Notice(`Auto changelog ${this.settings.enabled ? "enabled" : "disabled"}.`);
+        new Notice(`Auto chronicle ${this.settings.enabled ? "enabled" : "disabled"}.`);
       },
     });
 

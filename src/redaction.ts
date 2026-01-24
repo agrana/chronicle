@@ -23,7 +23,7 @@ export function redactText(text: string, options: RedactionOptions): string {
       const regex = new RegExp(pattern, "g");
       redacted = redacted.replace(regex, 'REDACTED:"custom"');
     } catch (error) {
-      console.warn(`[obsidian-change-log] Invalid redaction regex: ${pattern}`, error);
+      console.warn(`[chronicle] Invalid redaction regex: ${pattern}`, error);
     }
   }
 

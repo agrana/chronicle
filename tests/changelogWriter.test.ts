@@ -7,7 +7,7 @@ import {
 } from "../src/changelogWriter";
 
 const baseContent = [
-  "# Changelog",
+  "# Chronicle",
   "",
   "## 2024-05-20",
   "- 10:00 — [[notes/test]] — Initial summary",

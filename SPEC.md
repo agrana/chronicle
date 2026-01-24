@@ -1,15 +1,15 @@
-# Obsidian Change Log Specification (MVP)
+# Chronicle Specification (MVP)
 
 ## Goal
 
-Automatically append or update entries in a vault-root changelog whenever a note changes. Each entry contains an LLM-generated summary derived from a diff, plus topics, anchor, and keywords for searchability.
+Automatically append or update entries in a vault-root chronicle whenever a note changes. Each entry contains an LLM-generated summary derived from a diff, plus topics, anchor, and keywords for searchability.
 
 ## Functional requirements
 
 - **Triggering & debouncing**
   - Listen to vault modify events.
   - Only process `.md` files.
-  - Ignore `.obsidian/`, the changelog file, and user-configurable ignore patterns.
+  - Ignore `.obsidian/`, the chronicle file, and user-configurable ignore patterns.
   - Debounce per file (default 15s).
   - Enforce minimum interval between new entries per file (default 5 minutes).
   - Update the last entry for the file if edits occur within the active edit window (default 10 minutes).
@@ -34,14 +34,14 @@ Automatically append or update entries in a vault-root changelog whenever a note
   - Output strict JSON with summary, focus, anchor, keywords, confidence.
   - Fallback heuristic summary if parsing fails.
 
-- **Changelog formatting**
-  - Create the changelog file if missing (`# Changelog`).
+- **Chronicle formatting**
+  - Create the chronicle file if missing (`# Chronicle`).
   - Group entries by date with timestamps.
   - Include Obsidian links and hidden markers for updates.
 
 - **Commands**
-  - Open changelog.
-  - Toggle auto-changelog.
+  - Open chronicle.
+  - Toggle auto-chronicle.
   - Summarize last change now.
   - Rebuild snapshot for current file.
 

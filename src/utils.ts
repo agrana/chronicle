@@ -64,17 +64,17 @@ export function createLogger(level: LogLevel) {
   return {
     error: (message: string, ...args: unknown[]) => {
       if (current >= 0) {
-        console.error(`[obsidian-change-log] ${message}`, ...args);
+        console.error(`[chronicle] ${message}`, ...args);
       }
     },
     info: (message: string, ...args: unknown[]) => {
       if (current >= 1) {
-        console.info(`[obsidian-change-log] ${message}`, ...args);
+        console.info(`[chronicle] ${message}`, ...args);
       }
     },
     debug: (message: string, ...args: unknown[]) => {
       if (current >= 2) {
-        console.debug(`[obsidian-change-log] ${message}`, ...args);
+        console.debug(`[chronicle] ${message}`, ...args);
       }
     },
   };

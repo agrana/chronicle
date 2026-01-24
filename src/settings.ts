@@ -3,11 +3,11 @@ import { PluginSettings } from "./types";
 
 export const DEFAULT_SETTINGS: PluginSettings = {
   enabled: true,
-  changelogPath: "CHANGELOG.md",
+  changelogPath: "CHRONICLE.md",
   debounceMs: 15000,
   minIntervalMs: 300000,
   activeEditWindowMs: 600000,
-  ignorePatterns: [".obsidian/", "CHANGELOG.md"],
+  ignorePatterns: [".obsidian/", "CHRONICLE.md"],
   diff: {
     contextLines: 3,
     maxDiffChars: 12000,
@@ -35,7 +35,7 @@ export const DEFAULT_SETTINGS: PluginSettings = {
   alwaysRefreshTimestamp: false,
 };
 
-export class ChangeLogSettingTab extends PluginSettingTab {
+export class ChronicleSettingTab extends PluginSettingTab {
   private settings: PluginSettings;
   private onSave: (settings: PluginSettings) => Promise<void>;
 
@@ -53,11 +53,11 @@ export class ChangeLogSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "Obsidian Change Log" });
+    containerEl.createEl("h2", { text: "Chronicle" });
 
     new Setting(containerEl)
       .setName("Enabled")
-      .setDesc("Toggle automatic changelog generation.")
+      .setDesc("Toggle automatic chronicle generation.")
       .addToggle((toggle) =>
         toggle.setValue(this.settings.enabled).onChange(async (value) => {
           this.settings.enabled = value;
@@ -66,11 +66,11 @@ export class ChangeLogSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Changelog path")
-      .setDesc("Path to the changelog file relative to vault root.")
+      .setName("Chronicle path")
+      .setDesc("Path to the chronicle file relative to vault root.")
       .addText((text) =>
         text.setValue(this.settings.changelogPath).onChange(async (value) => {
-          this.settings.changelogPath = value.trim() || "CHANGELOG.md";
+          this.settings.changelogPath = value.trim() || "CHRONICLE.md";
           await this.onSave(this.settings);
         })
       );
@@ -243,12 +243,17 @@ export class ChangeLogSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName("OpenAI API key")
       .setDesc("API key for OpenAI-compatible APIs.")
-      .addText((text) =>
-        text.setValue(this.settings.provider.openai.apiKey).onChange(async (value) => {
-          this.settings.provider.openai.apiKey = value;
-          await this.onSave(this.settings);
-        })
-      );
+      .addText((text) => {
+        text.inputEl.type = "password";
+        text.inputEl.autocomplete = "off";
+        text
+          .setPlaceholder("sk-...")
+          .setValue(this.settings.provider.openai.apiKey)
+          .onChange(async (value) => {
+            this.settings.provider.openai.apiKey = value;
+            await this.onSave(this.settings);
+          });
+      });
 
     new Setting(containerEl)
       .setName("OpenAI model")
@@ -299,7 +304,7 @@ export class ChangeLogSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Dry run")
-      .setDesc("If enabled, no changelog entries are written.")
+      .setDesc("If enabled, no chronicle entries are written.")
       .addToggle((toggle) =>
         toggle.setValue(this.settings.dryRun).onChange(async (value) => {
           this.settings.dryRun = value;

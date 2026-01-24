@@ -33,13 +33,13 @@ export class ChangelogWriter {
     }
 
     if (this.options.dryRun) {
-      throw new Error("Dry run enabled; changelog file does not exist.");
+      throw new Error("Dry run enabled; chronicle file does not exist.");
     }
 
-    await this.vault.create(this.options.changelogPath, "# Changelog\n");
+    await this.vault.create(this.options.changelogPath, "# Chronicle\n");
     const created = this.vault.getAbstractFileByPath(this.options.changelogPath);
     if (!(created instanceof TFile)) {
-      throw new Error("Failed to create changelog file.");
+      throw new Error("Failed to create chronicle file.");
     }
     return created;
   }
