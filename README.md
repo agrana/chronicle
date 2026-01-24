@@ -1,10 +1,11 @@
 # Chronicle
 
-An Obsidian plugin that appends (or updates) entries in a vault-root `CHRONICLE.md` when notes change. Each entry includes an LLM-generated summary based on the diff so you can answer:
+An Obsidian plugin that adds entries in a vault-root `CHRONICLE.md` when notes change. 
+
+Each entry includes an LLM-generated summary based on the diff so you can answer:
 
 - “I remember writing about _X_… but in which note did I do it?”
-- “What was I working on on a date?”
-- “When did I save that article?”
+- “What was I working on on a date? _X_..”
 
 ## What it does
 
