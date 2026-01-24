@@ -155,7 +155,7 @@ export class ChronicleSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Max diff chars")
+      .setName("Maximum diff characters")
       .setDesc("Maximum characters sent to the LLM.")
       .addText((text) =>
         text.setValue(String(this.settings.diff.maxDiffChars)).onChange(async (value) => {

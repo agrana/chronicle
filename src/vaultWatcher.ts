@@ -116,7 +116,7 @@ export class VaultWatcher {
         : false;
 
     if (withinMinInterval && !activeWindow && !force) {
-      this.logger.debug("Skipping %s due to min interval.", file.path);
+      this.logger.debug("Skipping %s due to minimum interval.", file.path);
       return;
     }
 

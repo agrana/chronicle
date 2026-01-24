@@ -22,8 +22,8 @@ An Obsidian plugin that appends (or updates) entries in a vault-root `CHRONICLE.
 
 - **Enabled**: Turn auto-chronicle on/off.
 - **Chronicle path**: Path to the chronicle file (default `CHRONICLE.md`).
-- **Debounce / Min interval / Active edit window**: Control update cadence.
-- **Diff options**: Context lines, max chars, strip frontmatter/code blocks.
+- **Debounce / Minimum interval / Active edit window**: Control update cadence.
+- **Diff options**: Context lines, maximum characters, strip frontmatter/code blocks.
 - **Redaction**: Enable redaction and custom regex patterns.
 - **Provider**: OpenAI-compatible or Ollama, with configurable base URL and model.
 - **Observability**: Log level and dry-run mode.
