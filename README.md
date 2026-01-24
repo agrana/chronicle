@@ -34,6 +34,14 @@ An Obsidian plugin that appends (or updates) entries in a vault-root `CHRONICLE.
 - You can point the provider to a local Ollama instance for on-device inference.
 - Use dry-run mode and logging controls to review what would be sent before enabling automatic summaries.
 
+## Disclosures
+
+- **Network use**: When the provider is set to OpenAI-compatible, the plugin sends redacted diffs to the configured API endpoint. When set to Ollama, requests go to your local Ollama server.
+- **Account required**: OpenAI-compatible providers require an API key/account.
+- **Data handling**: No telemetry is collected, and no data is sent anywhere unless a provider is enabled.
+- **Ads**: No ads are shown.
+- **Outside-vault access**: The plugin only reads and writes files inside your vault.
+
 ## Example entry
 
 ```
