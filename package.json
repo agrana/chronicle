@@ -1,6 +1,6 @@
 {
   "name": "chronicle",
-  "version": "v0.0.5-alpha",
+  "version": "0.0.5-beta",
   "description": "Obsidian plugin that writes an AI-assisted chronicle for note edits",
   "main": "main.js",
   "scripts": {
