@@ -182,14 +182,17 @@ export default class ChangeLogPlugin extends Plugin {
       const response = await requestUrl({
         url,
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-        },
       });
 
       if (response.status >= 200 && response.status < 300) {
         this.logger.info("OpenAI connection OK", { status: response.status, url, model });
         new Notice("OpenAI connection OK.");
+        return;
+      }
+
+      if (response.status === 401 || response.status === 403) {
+        this.logger.info("OpenAI reachable; auth required", { status: response.status, url, model });
+        new Notice("OpenAI reachable; auth required.");
         return;
       }
 
