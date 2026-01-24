@@ -1,6 +1,6 @@
 {
   "name": "obsidian-change-log",
-  "version": "0.1.0",
+  "version": "v0.0.5-alpha",
   "description": "Obsidian plugin that writes an AI-assisted changelog for note edits",
   "main": "main.js",
   "scripts": {
