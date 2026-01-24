@@ -1,0 +1,169 @@
+import { Plugin, TFile, Notice } from "obsidian";
+import { ChangeLogSettingTab, DEFAULT_SETTINGS } from "./settings";
+import { PluginSettings } from "./types";
+import { SnapshotStore } from "./snapshotStore";
+import { VaultWatcher } from "./vaultWatcher";
+import { ChangelogWriter } from "./changelogWriter";
+import { OpenAiCompatibleSummarizer } from "./summarizers/openaiCompatible";
+import { OllamaSummarizer } from "./summarizers/ollama";
+import { createLogger } from "./utils";
+
+export default class ChangeLogPlugin extends Plugin {
+  private settings: PluginSettings = DEFAULT_SETTINGS;
+  private snapshotStore = new SnapshotStore();
+  private watcher?: VaultWatcher;
+  private writer?: ChangelogWriter;
+  private logger = createLogger("info");
+  private settingsTab?: ChangeLogSettingTab;
+
+  async onload() {
+    await this.loadSettings();
+    this.logger = createLogger(this.settings.logLevel);
+
+    this.writer = new ChangelogWriter(this.app.vault, {
+      changelogPath: this.settings.changelogPath,
+      alwaysRefreshTimestamp: this.settings.alwaysRefreshTimestamp,
+      dryRun: this.settings.dryRun,
+    });
+
+    this.watcher = new VaultWatcher({
+      vault: this.app.vault,
+      settings: this.settings,
+      snapshotStore: this.snapshotStore,
+      changelogWriter: this.writer,
+      summarizer: this.createSummarizer(),
+      onSnapshotUpdate: async () => {
+        await this.persistSnapshots();
+      },
+    });
+
+    this.registerEvent(
+      this.app.vault.on("modify", (file) => {
+        if (file instanceof TFile) {
+          this.watcher?.schedule(file);
+        }
+      })
+    );
+
+    this.addCommands();
+
+    this.settingsTab = new ChangeLogSettingTab(this.app, this, this.settings, async (settings) => {
+      await this.saveSettings(settings);
+    });
+    this.addSettingTab(this.settingsTab);
+  }
+
+  onunload() {
+    this.logger.info("Plugin unloaded");
+  }
+
+  private addCommands() {
+    this.addCommand({
+      id: "open-changelog",
+      name: "Open changelog",
+      callback: async () => {
+        const file = this.app.vault.getAbstractFileByPath(this.settings.changelogPath);
+        if (file instanceof TFile) {
+          await this.app.workspace.getLeaf(true).openFile(file);
+        } else {
+          new Notice("Changelog file not found.");
+        }
+      },
+    });
+
+    this.addCommand({
+      id: "toggle-auto-changelog",
+      name: "Toggle auto-changelog",
+      callback: async () => {
+        this.settings.enabled = !this.settings.enabled;
+        await this.saveSettings(this.settings);
+        new Notice(`Auto changelog ${this.settings.enabled ? "enabled" : "disabled"}.`);
+      },
+    });
+
+    this.addCommand({
+      id: "summarize-last-change-now",
+      name: "Summarize last change now",
+      callback: async () => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file) {
+          new Notice("No active file.");
+          return;
+        }
+        await this.watcher?.processFileChange(file, true);
+      },
+    });
+
+    this.addCommand({
+      id: "rebuild-snapshot-current-file",
+      name: "Rebuild snapshot for current file",
+      callback: async () => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file) {
+          new Notice("No active file.");
+          return;
+        }
+        await this.watcher?.rebuildSnapshot(file);
+        new Notice("Snapshot rebuilt for current file.");
+      },
+    });
+  }
+
+  private createSummarizer() {
+    if (this.settings.provider.providerType === "ollama") {
+      return new OllamaSummarizer({
+        baseUrl: this.settings.provider.ollama.baseUrl,
+        model: this.settings.provider.ollama.model,
+      });
+    }
+    return new OpenAiCompatibleSummarizer({
+      baseUrl: this.settings.provider.openai.baseUrl,
+      apiKey: this.settings.provider.openai.apiKey,
+      model: this.settings.provider.openai.model,
+    });
+  }
+
+  private async loadSettings() {
+    const data = (await this.loadData()) ?? {};
+    this.settings = mergeSettings(DEFAULT_SETTINGS, data);
+    this.snapshotStore = new SnapshotStore(data.snapshots ? { snapshots: data.snapshots } : undefined);
+  }
+
+  private async saveSettings(settings: PluginSettings) {
+    this.settings = settings;
+    this.logger = createLogger(this.settings.logLevel);
+
+    this.writer?.setOptions({
+      changelogPath: this.settings.changelogPath,
+      alwaysRefreshTimestamp: this.settings.alwaysRefreshTimestamp,
+      dryRun: this.settings.dryRun,
+    });
+    this.watcher?.setSettings(this.settings);
+    this.watcher?.setSummarizer(this.createSummarizer());
+    this.settingsTab?.setSettings(this.settings);
+
+    await this.persistSnapshots();
+  }
+
+  private async persistSnapshots() {
+    await this.saveData({
+      ...this.settings,
+      snapshots: this.snapshotStore.getData().snapshots,
+    });
+  }
+}
+
+function mergeSettings(defaults: PluginSettings, data: Partial<PluginSettings>): PluginSettings {
+  return {
+    ...defaults,
+    ...data,
+    diff: { ...defaults.diff, ...data.diff },
+    redaction: { ...defaults.redaction, ...data.redaction },
+    provider: {
+      ...defaults.provider,
+      ...data.provider,
+      openai: { ...defaults.provider.openai, ...data.provider?.openai },
+      ollama: { ...defaults.provider.ollama, ...data.provider?.ollama },
+    },
+  };
+}
