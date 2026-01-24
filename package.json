@@ -7,6 +7,7 @@
     "build": "esbuild src/main.ts --bundle --format=cjs --platform=node --target=es2020 --external:obsidian --outfile=main.js",
     "preflight": "node scripts/preflight.mjs",
     "publish:check": "node scripts/publish-check.mjs",
+    "release": "node scripts/release.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

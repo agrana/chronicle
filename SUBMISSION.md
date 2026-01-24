@@ -14,9 +14,11 @@ Use this checklist when preparing a release for the Obsidian community plugin re
 
 ## Release workflow
 
-1. Create a Git tag that matches `manifest.json` **exactly** (no `v` prefix).
-2. Push the tag to GitHub.
-3. The release workflow will build the plugin, run tests, regenerate `versions.json`, and publish a GitHub Release with:
+1. Run the release script to sync versions, build, test, tag, and push:
+   ```bash
+   npm run release -- --version <release-tag>
+   ```
+2. The release workflow will build the plugin, run tests, regenerate `versions.json`, and publish a GitHub Release with:
    - `main.js`
    - `manifest.json`
    - `versions.json`
