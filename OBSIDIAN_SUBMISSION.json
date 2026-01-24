@@ -1,7 +1,7 @@
 {
   "id": "obsidian-change-log",
   "name": "Obsidian Change Log",
-  "version": "v0.0.3-alpha",
+  "version": "v0.0.4-alpha",
   "minAppVersion": "1.4.0",
   "description": "Automatically append AI-assisted changelog entries for note edits.",
   "author": "Codex",
