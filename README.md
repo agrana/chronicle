@@ -5,13 +5,13 @@ An Obsidian plugin that adds entries in a vault-root `CHRONICLE.md` when notes c
 Each entry includes an LLM-generated summary based on the diff so you can answer:
 
 - “I remember writing about _X_… but in which note did I do it?”
-- “What was I working on on a date? _X_..”
+- “What was I working on on a date? _X_..?”
 
 ## What it does
 
-- Watches Markdown note edits and debounces events to avoid per-keystroke noise.
-- Builds a redacted diff pack (headings + unified diff) and sends it to an LLM.
-- Writes a chronicle entry grouped by date and tagged with hidden markers so entries can be updated within an active edit window.
+- Watches Markdown note edits and debounces events to avoid noise.
+- Builds a diff pack (headings + unified diff) and sends it to an LLM Openai compatible or ollama.
+- Writes a chronicle entry log grouped by date and tagged with hidden markers so entries can be updated within an active edit window.
 
 ## Install (dev build)
 
@@ -33,7 +33,6 @@ Each entry includes an LLM-generated summary based on the diff so you can answer
 
 - The plugin can redact common secrets (API keys, tokens, credentialed URLs) before sending diffs to any LLM provider.
 - You can point the provider to a local Ollama instance for on-device inference.
-- Use dry-run mode and logging controls to review what would be sent before enabling automatic summaries.
 
 ## Disclosures
 
