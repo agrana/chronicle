@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "minAppVersion": "1.4.0",
   "description": "Automatically append AI-assisted changelog entries for note edits.",
-  "author": "Codex",
-  "authorUrl": "https://openai.com",
+  "author": "Alfonso Grana",
+  "authorUrl": "https://alfonsograna.com",
   "isDesktopOnly": false
 }
