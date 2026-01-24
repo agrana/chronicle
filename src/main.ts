@@ -1,4 +1,4 @@
-import { Plugin, TFile, Notice } from "obsidian";
+import { Notice, Plugin, TFile, requestUrl } from "obsidian";
 import { ChangeLogSettingTab, DEFAULT_SETTINGS } from "./settings";
 import { PluginSettings } from "./types";
 import { SnapshotStore } from "./snapshotStore";
@@ -107,6 +107,14 @@ export default class ChangeLogPlugin extends Plugin {
         new Notice("Snapshot rebuilt for current file.");
       },
     });
+
+    this.addCommand({
+      id: "test-openai-connection",
+      name: "Test OpenAI connection",
+      callback: async () => {
+        await this.testOpenAiConnection();
+      },
+    });
   }
 
   private createSummarizer() {
@@ -150,6 +158,55 @@ export default class ChangeLogPlugin extends Plugin {
       ...this.settings,
       snapshots: this.snapshotStore.getData().snapshots,
     });
+  }
+
+  private async testOpenAiConnection() {
+    if (this.settings.provider.providerType !== "openai_compatible") {
+      new Notice("OpenAI provider is not selected.");
+      return;
+    }
+
+    const { baseUrl, apiKey, model } = this.settings.provider.openai;
+    const trimmedBaseUrl = baseUrl.trim();
+    if (!trimmedBaseUrl) {
+      new Notice("OpenAI base URL is empty.");
+      return;
+    }
+    if (!apiKey.trim()) {
+      new Notice("OpenAI API key is empty.");
+      return;
+    }
+
+    const url = `${trimmedBaseUrl.replace(/\/$/, "")}/models`;
+    try {
+      const response = await requestUrl({
+        url,
+        method: "GET",
+      });
+
+      if (response.status >= 200 && response.status < 300) {
+        this.logger.info("OpenAI connection OK", { status: response.status, url, model });
+        new Notice("OpenAI connection OK.");
+        return;
+      }
+
+      if (response.status === 401 || response.status === 403) {
+        this.logger.info("OpenAI reachable; auth required", { status: response.status, url, model });
+        new Notice("OpenAI reachable; auth required.");
+        return;
+      }
+
+      const message =
+        response.json?.error?.message ??
+        response.text ??
+        `HTTP ${response.status}`;
+      this.logger.error("OpenAI connection failed", { status: response.status, url, model, message });
+      new Notice(`OpenAI connection failed (${response.status}).`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error("OpenAI connection error", { url, model, message });
+      new Notice("OpenAI connection error. Check the console.");
+    }
   }
 }
 

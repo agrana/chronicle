@@ -16,8 +16,8 @@ export class OpenAiCompatibleSummarizer {
   }
 
   async summarize(diffPack: DiffPack): Promise<SummaryResult> {
+    const url = `${this.options.baseUrl.replace(/\/$/, "")}/chat/completions`;
     try {
-      const url = `${this.options.baseUrl.replace(/\/$/, "")}/chat/completions`;
       const response = await requestUrl({
         url,
         method: "POST",
@@ -35,6 +35,15 @@ export class OpenAiCompatibleSummarizer {
         }),
       });
 
+      if (response.status >= 400) {
+        console.warn("[obsidian-change-log] OpenAI compatible summarizer failed", {
+          status: response.status,
+          url,
+          model: this.options.model,
+        });
+        return buildFallbackSummary(diffPack);
+      }
+
       const content = response.json?.choices?.[0]?.message?.content;
       if (!content) {
         return buildFallbackSummary(diffPack);
@@ -43,7 +52,12 @@ export class OpenAiCompatibleSummarizer {
       const parsed = parseSummaryResult(content);
       return parsed ?? buildFallbackSummary(diffPack);
     } catch (error) {
-      console.warn(\"[obsidian-change-log] OpenAI compatible summarizer failed\", error);
+      const message = error instanceof Error ? error.message : String(error);
+      console.warn("[obsidian-change-log] OpenAI compatible summarizer failed", {
+        message,
+        url,
+        model: this.options.model,
+      });
       return buildFallbackSummary(diffPack);
     }
   }

@@ -42,7 +42,7 @@ export class OllamaSummarizer {
       const parsed = parseSummaryResult(content);
       return parsed ?? buildFallbackSummary(diffPack);
     } catch (error) {
-      console.warn(\"[obsidian-change-log] Ollama summarizer failed\", error);
+      console.warn("[obsidian-change-log] Ollama summarizer failed", error);
       return buildFallbackSummary(diffPack);
     }
   }
