@@ -1,9 +1,7 @@
 import { RedactionOptions } from "./types";
 
-const PRIVATE_KEY_BLOCK =
-  /-----BEGIN (?:[^-]+ )?PRIVATE KEY-----[\s\S]+?-----END (?:[^-]+ )?PRIVATE KEY-----/g;
-const AWS_ACCESS_KEY = /\b(AKIA|ASIA)[0-9A-Z]{16}\b/g;
-const LONG_TOKEN = /\b[A-Za-z0-9+/_=-]{40,}\b/g;
+import { GITLEAKS_RULES } from "./gitleaksRules";
+
 const URL_WITH_CREDENTIALS = /https?:\/\/[^/\s]+:[^@\s]+@[^\s]+/g;
 
 export function redactText(text: string, options: RedactionOptions): string {
@@ -13,11 +11,15 @@ export function redactText(text: string, options: RedactionOptions): string {
 
   let redacted = text;
 
-  redacted = redacted.replace(PRIVATE_KEY_BLOCK, 'REDACTED:"private-key"');
-  redacted = redacted.replace(AWS_ACCESS_KEY, 'REDACTED:"aws-access-key"');
+  // 1. Redact URLs with credentials first (common leak not always covered by gitleaks)
   redacted = redacted.replace(URL_WITH_CREDENTIALS, 'REDACTED:"credentialed-url"');
-  redacted = redacted.replace(LONG_TOKEN, 'REDACTED:"long-token"');
 
+  // 2. Apply Gitleaks rules
+  for (const rule of GITLEAKS_RULES) {
+    redacted = redacted.replace(rule.regex, `REDACTED:"${rule.id}"`);
+  }
+
+  // 3. Apply custom user rules
   for (const pattern of options.customRedactionRegexes) {
     try {
       const regex = new RegExp(pattern, "g");
