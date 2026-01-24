@@ -148,27 +148,26 @@ export function findLastEntryForPathInContent(content: string, path: string): En
   const lines = content.split("\n");
   const markerRegex = new RegExp(`<!-- ocl:path="${escapeRegExp(path)}" ocl:id="([^"]+)" ocl:ts="([^"]+)" -->`);
 
-  let lastMatch: { index: number; meta: ChangelogEntryMeta } | null = null;
+  let lastMatchIndex: number | null = null;
+  let lastMatchMeta: ChangelogEntryMeta | null = null;
 
-  lines.forEach((line, index) => {
-    const match = markerRegex.exec(line);
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = markerRegex.exec(lines[i]);
     if (match) {
-      lastMatch = {
-        index,
-        meta: {
-          path,
-          id: match[1],
-          ts: match[2],
-        },
+      lastMatchIndex = i;
+      lastMatchMeta = {
+        path,
+        id: match[1],
+        ts: match[2],
       };
     }
-  });
+  }
 
-  if (!lastMatch) {
+  if (lastMatchIndex === null || !lastMatchMeta) {
     return null;
   }
 
-  let startLine = lastMatch.index;
+  let startLine = lastMatchIndex;
   while (startLine >= 0 && !lines[startLine].startsWith("- ")) {
     startLine -= 1;
   }
@@ -187,8 +186,8 @@ export function findLastEntryForPathInContent(content: string, path: string): En
 
   return {
     startLine,
-    endLine: lastMatch.index,
-    meta: lastMatch.meta,
+    endLine: lastMatchIndex,
+    meta: lastMatchMeta,
     timestampLine: lines[startLine],
     dateHeadingIndex,
   };

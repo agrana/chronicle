@@ -4,12 +4,13 @@
   "description": "Obsidian plugin that writes an AI-assisted changelog for note edits",
   "main": "main.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "esbuild src/main.ts --bundle --format=cjs --platform=node --target=es2020 --external:obsidian --outfile=main.js",
     "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^20.11.17",
-    "@types/obsidian": "^1.4.10",
+    "@types/diff": "^5.2.0",
+    "obsidian": "^1.4.10",
     "typescript": "^5.4.5",
     "vitest": "^1.5.0"
   },
