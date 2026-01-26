@@ -120,6 +120,15 @@ export class VaultWatcher {
       return;
     }
 
+    if (activeWindow && this.settings.alwaysRefreshTimestamp) {
+      this.snapshotStore.setSnapshot(file.path, {
+        content,
+        lastLoggedAt: now.toISOString(),
+      });
+      await this.onSnapshotUpdate();
+      return;
+    }
+
     const summary = await this.summarizer.summarize(redacted);
 
     await this.changelogWriter.writeEntry(file, summary, {

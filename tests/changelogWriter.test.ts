@@ -10,10 +10,7 @@ const baseContent = [
   "# Chronicle",
   "",
   "## 2024-05-20",
-  "- 10:00 — [[notes/test]] — Initial summary",
-  "  - Focus: Topic A",
-  "  - Anchor: ## Intro",
-  "  - Keywords: alpha, beta",
+  "- 10:00 — [[notes/test]] — Initial summary #alpha #beta",
   "  <!-- ocl:path=\"notes/test.md\" ocl:id=\"123\" ocl:ts=\"2024-05-20T10:00:00.000Z\" -->",
   "",
 ].join("\n");
@@ -43,7 +40,7 @@ describe("changelogWriter", () => {
 
     const updated = replaceEntryInContent(baseContent, entry!, newEntry);
     expect(updated).toContain("Updated summary");
-    expect(updated).toContain("Topic B");
+    expect(updated).toContain("#gamma");
   });
 
   it("appends entries under date heading", () => {
@@ -60,6 +57,28 @@ describe("changelogWriter", () => {
     });
 
     const updated = appendEntry(baseContent, entry, new Date("2024-05-20T12:00:00.000Z"));
-    expect(updated.indexOf("Another entry")).toBeGreaterThan(-1);
+    expect(updated).toContain("Another entry");
+    expect(updated).toContain("#keyword");
+  });
+
+  it("truncates summary to 200 chars and uses at most 3 keywords as #tags", () => {
+    const longSummary = "x".repeat(250);
+    const entry = buildEntry({
+      timestamp: new Date("2024-05-20T12:00:00.000Z"),
+      meta: { path: "notes/long.md", id: "789", ts: "2024-05-20T12:00:00.000Z" },
+      summary: {
+        summary: longSummary,
+        focus: [],
+        anchor: null,
+        keywords: ["a", "b", "c", "d", "e"],
+        confidence: "low",
+      },
+    });
+
+    const mainLine = entry[0];
+    expect(mainLine).not.toContain("x".repeat(201));
+    expect(mainLine).toContain("#a #b #c");
+    expect(mainLine).not.toContain("#d");
+    expect(mainLine).not.toContain("#e");
   });
 });

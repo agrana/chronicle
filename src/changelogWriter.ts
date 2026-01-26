@@ -105,6 +105,31 @@ export class ChangelogWriter {
   }
 }
 
+const SUMMARY_MAX_CHARS = 200;
+const KEYWORDS_MAX = 3;
+
+function truncateSummary(text: string, maxChars: number): string {
+  const t = text.trim();
+  if (t.length <= maxChars) return t;
+  return t.slice(0, maxChars);
+}
+
+function formatKeywordTags(keywords: string[], maxCount: number): string {
+  const taken = keywords.slice(0, maxCount);
+  const tags: string[] = [];
+  for (const kw of taken) {
+    const s = kw
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "_")
+      .replace(/[^a-z0-9_]/g, "")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "");
+    if (s.length > 0) tags.push(`#${s}`);
+  }
+  return tags.length > 0 ? " " + tags.join(" ") : "";
+}
+
 export function buildEntry(options: {
   timestamp: Date;
   meta: ChangelogEntryMeta;
@@ -113,13 +138,11 @@ export function buildEntry(options: {
   const { timestamp, meta, summary } = options;
   const time = formatTime(timestamp);
   const link = `[[${meta.path.replace(/\.md$/i, "")}]]`;
-  const anchor = summary.anchor ?? "`null`";
+  const text = truncateSummary(summary.summary, SUMMARY_MAX_CHARS);
+  const tags = formatKeywordTags(summary.keywords, KEYWORDS_MAX);
 
   return [
-    `- ${time} — ${link} — ${summary.summary}`,
-    `  - Focus: ${summary.focus.join(", ")}`,
-    `  - Anchor: ${anchor}`,
-    `  - Keywords: ${summary.keywords.join(", ")}`,
+    `- ${time} — ${link} — ${text}${tags}`,
     `  <!-- ocl:path="${meta.path}" ocl:id="${meta.id}" ocl:ts="${meta.ts}" -->`,
     "",
   ];
