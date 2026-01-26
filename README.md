@@ -9,14 +9,14 @@ Each entry includes an LLM-generated summary based on the diff so you can answer
 
 ## What it does
 
-- Watches Markdown note edits and debounces events to avoid noise.
+- Watches Markdown note edits (debounces events to avoid noise).
 - Builds a diff pack (headings + unified diff) and sends it to an LLM Openai compatible or ollama.
 - Writes a chronicle entry log grouped by date and tagged with hidden markers so entries can be updated within an active edit window.
 
 ## Install (dev build)
 
-1. Clone this repository into your vault’s `.obsidian/plugins/chronicle` folder.
-2. Run `npm install` and `npm run build`.
+1. Clone this repository into your vault’s `.obsidian/plugins/` folder.
+2. Change to the directory `cd chronicle` and run `npm install` and `npm run build`.
 3. Enable **Chronicle** in Obsidian’s community plugins list.
 
 ## Settings overview
